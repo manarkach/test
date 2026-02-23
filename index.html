@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOOMA · coworking & coffee lab</title>
+  <!-- Tailwind + Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #fefafc; scroll-behavior: smooth; }
+    .font-playfair { font-family: 'Playfair Display', serif; }
+
+    /* logo style inspiré LOOMUA */
+    .logo-mark {
+      background: linear-gradient(145deg, #e6b0b0, #c88c8c);
+      width: 50px; height: 50px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 12px rgba(200, 140, 140, 0.4);
+    }
+    .logo-mark span {
+      font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 800;
+      color: white; margin-top: -5px; letter-spacing: -1px;
+    }
+    .logo-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 28px; color: #4a3b3b; }
+    .logo-sub { font-size: 12px; letter-spacing: 4px; color: #a77c7c; margin-top: -6px; }
+
+    /* décorations */
+    .blob-bg {
+      border-radius: 70% 30% 60% 40% / 40% 60% 30% 70%;
+      animation: blobber 14s infinite alternate ease-in-out;
+      background: #fce4ec;
+    }
+    @keyframes blobber {
+      0% { border-radius: 70% 30% 60% 40% / 40% 60% 30% 70%; }
+      50% { border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%; }
+      100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+    }
+    .card-soft { transition: 0.2s; }
+    .card-soft:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -12px rgba(200,140,140,0.3); }
+
+    /* pricing cards */
+    .pass-card {
+      background: white;
+      border-left: 6px solid #dba5a5;
+      transition: 0.2s;
+    }
+    .pass-card:hover { border-left-color: #b17474; background: #fffafc; }
+
+    .btn-outline-pink {
+      border: 1px solid #dba5a5; color: #886060; background: white; padding: 0.5rem 1.25rem;
+      border-radius: 40px; font-weight: 500; transition: 0.2s;
+    }
+    .btn-outline-pink:hover { background: #fceaea; border-color: #b47a7a; }
+
+    .whatsapp-float {
+      position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white;
+      width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 34px; box-shadow: 0 10px 18px rgba(37,211,102,0.3); z-index: 50;
+      transition: 0.15s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); background: #20b859; }
+  </style>
+</head>
+<body class="relative">
+
+<!-- WhatsApp sticky -->
+<a href="https://wa.me/212694765039" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-sm z-40 py-2 px-5 shadow-sm">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- logo LOOMUA + icone -->
+    <a href="#home" class="flex items-center gap-3">
+      <div class="logo-mark"><span>L</span></div>
+      <div class="flex flex-col">
+        <span class="logo-text">LOOMA</span>
+        <span class="logo-sub">COWORK & COFFEE</span>
+      </div>
+    </a>
+
+    <!-- desktop menu (icônes + textes) -->
+    <div class="hidden md:flex items-center gap-8 text-gray-700">
+      <a href="#passes" class="hover:text-[#b27c7c] transition flex items-center gap-1"><i class="far fa-clock mr-1"></i>Passes</a>
+      <a href="#menu" class="hover:text-[#b27c7c] transition flex items-center gap-1"><i class="fas fa-mug-hot mr-1"></i>Menu</a>
+      <a href="#meeting" class="hover:text-[#b27c7c] transition flex items-center gap-1"><i class="fas fa-door-open mr-1"></i>Meeting</a>
+      <a href="#location" class="hover:text-[#b27c7c] transition flex items-center gap-1"><i class="fas fa-map-pin mr-1"></i>Location</a>
+      <a href="https://wa.me/212694765039" target="_blank" class="bg-[#25D366] text-white px-4 py-2 rounded-full text-sm flex items-center gap-2 hover:bg-[#20b859] transition"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+    </div>
+
+    <!-- mobile toggle -->
+    <button id="menuToggle" class="md:hidden text-2xl text-gray-600"><i class="fas fa-bars"></i></button>
+  </div>
+
+  <!-- mobile dropdown -->
+  <div id="mobileMenu" class="md:hidden hidden flex-col bg-white/95 mt-3 p-4 rounded-2xl shadow-lg absolute left-4 right-4">
+    <a href="#passes" class="py-3 border-b border-pink-100"><i class="far fa-clock w-6 inline-block"></i> Coworking passes</a>
+    <a href="#menu" class="py-3 border-b border-pink-100"><i class="fas fa-mug-hot w-6 inline-block"></i> Drinks menu</a>
+    <a href="#meeting" class="py-3 border-b border-pink-100"><i class="fas fa-door-open w-6 inline-block"></i> Meeting room</a>
+    <a href="#location" class="py-3 border-b border-pink-100"><i class="fas fa-map-pin w-6 inline-block"></i> Location</a>
+    <a href="https://wa.me/212694765039" target="_blank" class="mt-3 bg-[#25D366] text-white py-3 rounded-full text-center"><i class="fab fa-whatsapp mr-2"></i>WhatsApp booking</a>
+  </div>
+</nav>
+
+<!-- main spacer -->
+<div class="pt-24"></div>
+
+<!-- ========== HERO ========== -->
+<section id="home" class="max-w-7xl mx-auto px-5 py-8 md:py-12 relative">
+  <div class="absolute -top-10 -right-10 w-72 h-72 blob-bg opacity-20 -z-5"></div>
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="text-[#b27c7c] font-semibold tracking-widest text-sm">LOOMA · GUELIZ</span>
+      <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mt-3 leading-tight">Create<br>& sip!</h1>
+      <p class="text-gray-600 text-lg mt-4 max-w-md">Espace de coworking féminin & coffee lab — personnalise ta boisson comme tu l’aimes.</p>
+      <div class="flex flex-wrap gap-3 mt-7">
+        <a href="#menu" class="bg-[#dba5a5] text-white px-7 py-3 rounded-full font-medium shadow-md hover:bg-[#c68e8e] transition"><i class="fas fa-mug-hot mr-2"></i>Menu drinks</a>
+        <a href="#passes" class="border-2 border-[#dba5a5] text-[#6b4f4f] px-7 py-3 rounded-full font-medium hover:bg-[#fceaea] transition"><i class="far fa-clock mr-2"></i>Pass coworking</a>
+      </div>
+    </div>
+    <div class="relative flex justify-center">
+      <div class="w-64 h-64 bg-[#fadfdf] blob-bg flex items-center justify-center text-7xl shadow-2xl shadow-[#dba5a5]/30">
+        🥥☕
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COWORKING PASSES (données fusionnées) ========== -->
+<section id="passes" class="max-w-7xl mx-auto px-5 py-20">
+  <div class="flex items-center gap-3 mb-3">
+    <i class="fas fa-briefcase text-3xl text-[#b27c7c]"></i>
+    <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-800">Coworking passes</h2>
+  </div>
+  <p class="text-gray-600 text-lg ml-1 mb-10">Monday – Friday · 10h–18h (sauf mentions)</p>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <!-- MID-DAY 4h -->
+    <div class="pass-card p-6 rounded-2xl shadow-md">
+      <span class="bg-[#f2d0d0] text-[#5f4040] px-4 py-1 rounded-full text-sm font-semibold tracking-wide">MID-DAY</span>
+      <h3 class="text-2xl font-bold mt-3">4‑Hour Pass</h3>
+      <p class="text-gray-600 text-sm mt-1">High‑speed WiFi · unlimited detox water</p>
+      <p class="text-4xl font-playfair font-bold text-[#886060] mt-4">50 <span class="text-lg align-top">MAD</span></p>
+    </div>
+    <!-- AFTER-CLASS 3h -->
+    <div class="pass-card p-6 rounded-2xl shadow-md">
+      <span class="bg-[#f2d0d0] text-[#5f4040] px-4 py-1 rounded-full text-sm font-semibold">AFTER‑CLASS</span>
+      <h3 class="text-2xl font-bold mt-3">Evening Pass · 3h</h3>
+      <p class="text-gray-600 text-sm mt-1">WiFi, detox water — idéal après 15h</p>
+      <p class="text-4xl font-playfair font-bold text-[#886060] mt-4">35 <span class="text-lg align-top">MAD</span></p>
+    </div>
+    <!-- FLOW Daily -->
+    <div class="pass-card p-6 rounded-2xl shadow-md">
+      <span class="bg-[#f2d0d0] text-[#5f4040] px-4 py-1 rounded-full text-sm font-semibold">FLOW</span>
+      <h3 class="text-2xl font-bold mt-3">Daily Pass · 10h–18h</h3>
+      <p class="text-gray-600 text-sm mt-1">Journée complète, eau détox à volonté</p>
+      <p class="text-4xl font-playfair font-bold text-[#886060] mt-4">75 <span class="text-lg align-top">MAD</span></p>
+    </div>
+    <!-- FOCUS Weekly -->
+    <div class="pass-card p-6 rounded-2xl shadow-md">
+      <span class="bg-[#f2d0d0] text-[#5f4040] px-4 py-1 rounded-full text-sm font-semibold">FOCUS</span>
+      <h3 class="text-2xl font-bold mt-3">Weekly Pass · lun–ven</h3>
+      <p class="text-gray-600 text-sm mt-1">10h–18h, WiFi, detox water</p>
+      <p class="text-4xl font-playfair font-bold text-[#886060] mt-4">320 <span class="text-lg align-top">MAD</span></p>
+    </div>
+    <!-- CLUB Monthly (avec avantages) -->
+    <div class="pass-card p-6 rounded-2xl shadow-md border-l-6 border-[#b68686] bg-white relative overflow-hidden">
+      <div class="absolute top-0 right-0 bg-[#e3b0b0] text-white px-8 py-1 rotate-45 translate-x-6 translate-y-4 text-xs font-bold shadow-md">–10%</div>
+      <span class="bg-[#f2d0d0] text-[#5f4040] px-4 py-1 rounded-full text-sm font-semibold">CLUB</span>
+      <h3 class="text-2xl font-bold mt-3">Monthly Pass</h3>
+      <p class="text-gray-600 text-sm mt-1">lun–ven 10h–18h · 10% sur les drinks · Women’s Circle (3h meeting offert)</p>
+      <p class="text-4xl font-playfair font-bold text-[#886060] mt-4">950 <span class="text-lg align-top">MAD</span></p>
+    </div>
+    <!-- rappel détox + wifi (élément décoratif) -->
+    <div class="bg-[#fdf3f3] p-6 rounded-2xl flex items-center justify-center border border-dashed border-[#dbb6b6]">
+      <p class="text-[#886060] text-center"><i class="fas fa-wifi text-2xl block mb-2"></i> High‑speed WiFi inclus<br><i class="fas fa-tint mt-2 block"></i> Unlimited detox water</p>
+    </div>
+  </div>
+
+  <!-- MEETING ROOM extrait rapide (détaillé plus bas) mais on garde un aperçu -->
+  <div class="mt-12 bg-[#fceaea] p-6 rounded-3xl flex flex-wrap items-center justify-between">
+    <div>
+      <span class="text-2xl mr-2">📅</span>
+      <span class="font-semibold text-lg text-[#5f4040]">Meeting room · up to 8 people</span>
+      <p class="text-gray-600 text-sm mt-1">1h 200 MAD / 4h 650 MAD / full day 1200 MAD</p>
+    </div>
+    <a href="#meeting" class="btn-outline-pink mt-3 sm:mt-0">Détails résa <i class="fas fa-arrow-right ml-1"></i></a>
+  </div>
+</section>
+
+<!-- ========== DRINKS MENU (fusion de tous les screens) ========== -->
+<section id="menu" class="max-w-7xl mx-auto px-5 py-16 bg-[#fef8fa] rounded-4xl">
+  <div class="flex items-center gap-3 mb-4">
+    <i class="fas fa-cocktail text-3xl text-[#b27c7c]"></i>
+    <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-800">CREATE & SIP!</h2>
+  </div>
+  <p class="text-gray-600 text-lg ml-1 mb-8">Compose ta boisson : base + lait + sirop / purée / mousse / topping / boost</p>
+
+  <!-- Grille complète avec tous les ingrédients et prix -->
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <!-- BASE / CHALDOUFROD (Hot or Iced) -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-pink-100">
+      <h3 class="font-playfair text-2xl font-bold text-[#886060] flex items-center gap-2"><span class="w-8 h-8 bg-[#fad1d1] rounded-full flex items-center justify-center text-base">🔥</span> BASE · hot/iced</h3>
+      <ul class="mt-3 space-y-2 text-gray-700">
+        <li class="flex justify-between"><span>Matcha</span> <span class="font-mono">40</span></li>
+        <li class="flex justify-between"><span>Café</span> <span class="font-mono">25</span></li>
+        <li class="flex justify-between"><span>Cacao</span> <span class="font-mono">25</span></li>
+        <li class="flex justify-between"><span>Ube</span> <span class="font-mono">35</span></li>
+      </ul>
+    </div>
+
+    <!-- LAITS -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-pink-100">
+      <h3 class="font-playfair text-2xl font-bold text-[#886060]"><i class="fas fa-cow mr-2"></i>LAIT / MILK</h3>
+      <ul class="mt-3 space-y-2 text-gray-700">
+        <li class="flex justify-between"><span>Lait entier</span> <span>5</span></li>
+        <li class="flex justify-between"><span>Sans lactose</span> <span>6</span></li>
+        <li class="flex justify-between"><span>Lait d'avoine</span> <span>10</span></li>
+        <li class="flex justify-between"><span>Lait de coco</span> <span>15</span></li>
+      </ul>
+    </div>
+
+    <!-- SIROP (liste complète) -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-pink-100">
+      <h3 class="font-playfair text-2xl font-bold text-[#886060]"><i class="fas fa-leaf mr-2"></i>SIROP</h3>
+      <div class="grid grid-cols-2 gap-x-3 gap-y-1 mt-3">
+        <span>Agave 5</span> <span>Mangue 7</span>
+        <span>Caramel salé 5</span> <span>Fraise 7</span>
+        <span>Cookie 5</span> <span>Banana Bread 7</span>
+        <span>Vanille 5</span> <span>Pistache 7</span>
+        <span>Noisette 5</span> <span>Speculos 7</span>
+        <span>Cannelle 5</span> <span class="text-gray-400"></span>
+        <span>Earl grey 5</span> <span></span>
+      </div>
+    </div>
+
+    <!-- PURÉE -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-pink-100">
+      <h3 class="font-playfair text-2xl font-bold text-[#886060]"><i class="fas fa-apple-alt mr-2"></i>PURÉE</h3>
+      <ul class="mt-3 space-y-2">
+        <li class="flex justify-between"><span>Mangue</span> <span>7</span></li>
+        <li class="flex justify-between"><span>Fraise</span> <span>7</span></li>
+        <li class="flex justify-between"><span>Banana Bread</span> <span>7</span></li>
+        <li class="flex justify-between"><span>Pistache</span> <span>7</span></li>
+        <li class="flex justify-between"><span>Speculos</span> <span>7</span></li>
+      </ul>
+    </div>
+
+    <!-- MOUSSE / FOAM (créations signature) -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-pink-100">
+      <h3 class="font-playfair text-2xl font-bold text-[#886060]"><i class="fas fa-cloud mr-2"></i>MOUSSE / FOAM</h3>
+      <ul class="mt-3 space-y-2">
+        <li class="flex justify-between"><span>Salty cloud</span> <span>12</span></li>
+        <li class="flex justify-between"><span>Rose fraise & betterave</span> <span>14</span></li>
+        <li class="flex justify-between"><span>Bleue spirituelle</span> <span>14</span></li>
+        <li class="flex justify-between"><span>Violette ube</span> <span>14</span></li>
+        <li class="flex justify-between"><span>Fairy (mix mousses)</span> <span>16</span></li>
+      </ul>
+    </div>
+
+    <!-- TOPPING + BOOST -->
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-pink-100">
+      <h3 class="font-playfair text-2xl font-bold text-[#886060]"><i class="fas fa-candy-cane mr-2"></i>TOPPINQ & BOOST</h3>
+      <div class="mt-3 space-y-1">
+        <div class="flex justify-between"><span>Marshmallow</span><span>4</span></div>
+        <div class="flex justify-between"><span>Barbe à papa</span><span>4</span></div>
+        <div class="flex justify-between"><span>Crème brûlée</span><span>10</span></div>
+        <div class="border-t border-pink-100 my-2"></div>
+        <div class="flex justify-between"><span>Collagène</span><span>10</span></div>
+        <div class="flex justify-between"><span>Protéine végétale</span><span>15</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- petit récap créatif "CRÉE TA BOISSON" -->
+  <div class="mt-8 text-center p-5 bg-white rounded-3xl shadow-inner">
+    <p class="text-xl font-playfair text-gray-700">✨ <span class="font-bold">CRÉE TOU LAITTE!</span> — mélange tout ça comme tu veux ✨</p>
+  </div>
+</section>
+
+<!-- ========== MEETING ROOM (détails) ========== -->
+<section id="meeting" class="max-w-7xl mx-auto px-5 py-20">
+  <div class="flex flex-wrap items-center gap-4 mb-8">
+    <i class="fas fa-door-open text-4xl text-[#b27c7c]"></i>
+    <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-800">Meeting room</h2>
+    <span class="bg-[#f2d0d0] px-5 py-1 rounded-full text-[#5f4040] font-medium text-lg ml-2">up to 8 people</span>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-2xl shadow-md border border-pink-100 text-center">
+      <span class="text-3xl">⏱️</span>
+      <h3 class="text-2xl font-bold mt-2">Hourly booking</h3>
+      <p class="text-4xl font-playfair text-[#886060] my-3">200 <span class="text-base">MAD</span></p>
+      <p class="text-gray-600">1 heure · WiFi, tableau, eau</p>
+    </div>
+    <div class="bg-white p-6 rounded-2xl shadow-md border border-pink-100 text-center">
+      <span class="text-3xl">🌤️</span>
+      <h3 class="text-2xl font-bold mt-2">Mid‑day · 4h</h3>
+      <p class="text-4xl font-playfair text-[#886060] my-3">650 <span class="text-base">MAD</span></p>
+      <p class="text-gray-600">parfait pour afterworks ou réunions longues</p>
+    </div>
+    <div class="bg-white p-6 rounded-2xl shadow-md border border-pink-100 text-center">
+      <span class="text-3xl">☀️</span>
+      <h3 class="text-2xl font-bold mt-2">Full day · 9h</h3>
+      <p class="text-4xl font-playfair text-[#886060] my-3">1200 <span class="text-base">MAD</span></p>
+      <p class="text-gray-600">journée complète, jusqu’à 8 pers.</p>
+    </div>
+  </div>
+
+  <div class="mt-12 bg-[#fceaea] p-7 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-5">
+    <p class="text-lg text-[#5f4040]"><i class="fab fa-whatsapp text-2xl mr-2 align-middle"></i> Pour réserver la salle, le studio ou toute demande spéciale, contacte‑nous via WhatsApp.</p>
+    <a href="https://wa.me/212694765039" target="_blank" class="bg-[#25D366] text-white px-7 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[#20b859]"><i class="fab fa-whatsapp mr-2"></i> +212 6 94 76 50 39</a>
+  </div>
+</section>
+
+<!-- ========== LOCATION / CONTACT ========== -->
+<section id="location" class="max-w-7xl mx-auto px-5 py-16 bg-[#fef8fa] rounded-4xl">
+  <div class="grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="text-[#b27c7c] font-semibold tracking-widest">LOOMA</span>
+      <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mt-2">Gueliz · Marrakech</h2>
+      <p class="text-gray-700 text-lg mt-4"><i class="fas fa-map-pin text-[#b27c7c] mr-2"></i> Rue de la Liberté, angle Yougoslavie (au‑dessus de l'atelier céramique)</p>
+      <p class="text-gray-700 text-lg mt-2"><i class="far fa-clock text-[#b27c7c] mr-2"></i> Lundi – Vendredi 9h–19h</p>
+      <p class="text-gray-700 text-lg mt-2"><i class="fas fa-phone-alt text-[#b27c7c] mr-2"></i> +212 6 94 76 50 39</p>
+      <div class="flex gap-5 mt-7">
+        <a href="#" class="bg-gray-800 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl hover:bg-[#b27c7c]"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="bg-gray-800 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl hover:bg-[#b27c7c]"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/212694765039" target="_blank" class="bg-[#25D366] text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="bg-[#e5c5c5] p-1 rounded-3xl shadow-2xl">
+      <div class="bg-white h-64 rounded-2xl flex items-center justify-center text-gray-400 text-lg">
+        <i class="fas fa-map-marked-alt text-5xl text-[#b99b9b]"></i> <span class="ml-3">carte interactive (Jbel Gueliz)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer class="bg-gray-900 text-white py-10 mt-16">
+  <div class="max-w-7xl mx-auto px-5 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-[#dba5a5] rounded-full flex items-center justify-center"><span class="font-playfair text-xl font-bold">L</span></div>
+      <span class="font-playfair text-2xl">LOOMA</span>
+    </div>
+    <p class="text-gray-400 text-sm">© 2025 – Cowork & coffee lab · tout droit réservé · créé avec les données de tes screens</p>
+    <div class="flex gap-4 text-xl text-gray-400">
+      <a href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="hover:text-white"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- toggle mobile menu script -->
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const mobile = document.getElementById('mobileMenu');
+  if (toggle && mobile) {
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobile.classList.toggle('hidden');
+    });
+    mobile.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobile.classList.add('hidden'));
+    });
+  }
+
+  // smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
